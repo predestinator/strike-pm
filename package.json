@@ -1,0 +1,19 @@
+{
+  "name": "strike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:program": "cargo test -p strike && npm test"
+  },
+  "devDependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^26.6.11",
+    "bs58": "^6.0.0",
+    "litesvm": "^0.8.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

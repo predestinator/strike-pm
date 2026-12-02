@@ -1,0 +1,19 @@
+[toolchain]
+anchor_version = "1.0.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+strike = "5AkioypH1XZz2vCGaVHraCZiTSdcGoL2eedtzJARKC7E"
+
+[programs.devnet]
+strike = "5AkioypH1XZz2vCGaVHraCZiTSdcGoL2eedtzJARKC7E"
+
+[provider]
+cluster = "devnet"
+wallet = "keys/deployer.json"
+
+[scripts]
+test = "cargo test -p strike --test litesvm -- --nocapture"
