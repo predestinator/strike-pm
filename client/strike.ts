@@ -310,3 +310,40 @@ export function decodePriceUpdate(d: Buffer): PythPrice {
 }
 
 export const toHuman = (v: bigint, expo: number) => Number(v) * 10 ** expo;
+
+export function claimLpResidualsIx(signer: PublicKey, market: PublicKey) {
+  const yes = yesMintPda(market);
+  const no = noMintPda(market);
+  return new TransactionInstruction({
+    programId: PM_AMM_ID,
+    data: pmCoder.instruction.encode("claim_lp_residuals", {}),
+    keys: [
+      { pubkey: signer, isSigner: true, isWritable: false },
+      { pubkey: market, isSigner: false, isWritable: true },
+      { pubkey: yes, isSigner: false, isWritable: true },
+      { pubkey: no, isSigner: false, isWritable: true },
+      { pubkey: lpPositionPda(market, signer), isSigner: false, isWritable: true },
+      { pubkey: getAssociatedTokenAddressSync(yes, signer), isSigner: false, isWritable: true },
+      { pubkey: getAssociatedTokenAddressSync(no, signer), isSigner: false, isWritable: true },
+      { pubkey: TOKEN_PROGRAM_ID, isSigner: false, isWritable: false },
+    ],
+  });
+}
+
+const erf = (x: number) => {
+  const s = Math.sign(x);
+  const a = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * a);
+  const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
+  return s * y;
+};
+const normCdf = (z: number) => 0.5 * (1 + erf(z / Math.SQRT2));
+
+export function yesPrice(d: Buffer) {
+  const m = decodePmMarket(d);
+  const lastAccrual = Number(d.readBigInt64LE(240));
+  if (m.resolved) return m.winningSide === 1 ? 1 : 0;
+  const remaining = m.endTs - lastAccrual;
+  if (m.lZero === 0 || remaining <= 0) return 0.5;
+  return normCdf((m.reserveNo - m.reserveYes) / (m.lZero * Math.sqrt(remaining)));
+}

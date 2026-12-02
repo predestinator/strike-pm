@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "test": "node --import tsx --test tests/*.test.ts",
-    "test:program": "cargo test -p strike && npm test"
+    "test:program": "cargo test -p strike && npm test",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
   },
   "devDependencies": {
     "@anchor-lang/core": "^1.2.2",
@@ -12,8 +15,11 @@
     "@solana/web3.js": "^1.99.0",
     "@types/node": "^26.6.11",
     "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
     "litesvm": "^0.8.0",
+    "playwright-core": "^1.65.2",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
   }
 }

@@ -26,6 +26,8 @@ import {
   depositLiquidityIx,
   feeVaultAddress,
   swapIx,
+  claimLpResidualsIx,
+  yesPrice,
   yesMintPda,
   noMintPda,
 } from "../client/strike.ts";
@@ -188,7 +190,10 @@ test("full lifecycle: trade, oracle checks, settle YES, claim", () => {
   const end = START + 7200n;
   setTime(START);
   const { market, strike } = newMarket(72, end);
+  assert.ok(Math.abs(yesPrice(Buffer.from(svm.getAccount(market)!.data)) - 0.5) < 0.01);
   buy(alice, market, "yes", usdc(20));
+  const pAfter = yesPrice(Buffer.from(svm.getAccount(market)!.data));
+  assert.ok(pAfter > 0.5 && pAfter < 0.9, `YES price moved up to ${pAfter}`);
   buy(bob, market, "no", usdc(20));
 
   const feed = Keypair.generate().publicKey;
@@ -238,6 +243,14 @@ test("full lifecycle: trade, oracle checks, settle YES, claim", () => {
   const bobPre = tokenBalance(bobUsdc);
   ok([claimWinningsIx(bob.publicKey, market, mint, bobNo)], [bob]);
   assert.equal(tokenBalance(bobUsdc), bobPre);
+
+  const creatorUsdc = getAssociatedTokenAddressSync(mint, creator.publicKey);
+  const cPre = tokenBalance(creatorUsdc);
+  const atas = [yesMintPda(market), noMintPda(market)].map((m) =>
+    createAssociatedTokenAccountIdempotentInstruction(creator.publicKey, getAssociatedTokenAddressSync(m, creator.publicKey), creator.publicKey, m),
+  );
+  ok([...atas, claimLpResidualsIx(creator.publicKey, market), claimWinningsIx(creator.publicKey, market, mint, 0n)], [creator]);
+  assert.ok(tokenBalance(creatorUsdc) > cPre, "LP gets its residual value back");
 });
 
 test("creator fees go to the PDA vault and only the creator can claim them", () => {
