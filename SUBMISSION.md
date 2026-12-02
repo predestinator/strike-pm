@@ -4,7 +4,7 @@
 
 **Team:** Sahil Bhalerao (solo)
 
-**Links:** repo https://github.com/predestinator/strike-pm (private until published) · live demo `<GitHub Pages link once the repo is public and the program is on devnet>` · video `demo/strike-demo.mp4`
+**Links:** repo https://github.com/predestinator/strike-pm · live demo https://predestinator.github.io/strike-pm/ · video [`demo/strike-demo.mp4`](demo/strike-demo.mp4)
 
 ## One line
 

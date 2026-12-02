@@ -80,7 +80,7 @@ Devnet:
 
 ```bash
 scripts/deploy-devnet.sh            # needs ~1.3 devnet SOL on keys/deployer.json
-npm run build                       # site/ is a static bundle for GitHub Pages (workflow in deploy/github-pages.yml, copy it to .github/workflows/)
+npm run build                       # site/ is a static bundle; the live copy is served from the gh-pages branch
 ```
 
 On devnet the frontend uses the pm-AMM test USDC (`3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`) and the "Get test funds" button calls the pm-AMM faucet for the burner wallet. Burner keys live in localStorage and are for devnet only.
