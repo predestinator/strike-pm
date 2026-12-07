@@ -57,6 +57,8 @@ Open-source parts used as-is: pm-AMM by PREDICT (MIT), Pyth feeds, Anchor, LiteS
 | BTC > $47,700, closes Dec 8 09:03 IST | [`7gtjFUSr…G3X9`](https://explorer.solana.com/address/7gtjFUSrBbGYb8ETHwCFib7ocV5vb5iKWKUpFgpcG3X9?cluster=devnet) | [tx](https://explorer.solana.com/tx/5ahyYwPYNETMTvcFfjsMH4MT4f9ZMm7dscgBeqxg8NcCHfqo4pcPQnTJUUeneD44966eL9CtjWz7rw68En7RZSst?cluster=devnet) | [buy YES, 20 mUSDC](https://explorer.solana.com/tx/39FdcjCLGkkJBYhfCkFGiKJm5bWkUDaZtvZZcM5XeqjTKKz8L2bBktrLNjJNJixAZJ3p3jiU6Ane7o9dNpukQn5?cluster=devnet) |
 | ETH > $1,451, closes Dec 9 03:03 IST | [`9D3guWAv…ebrv`](https://explorer.solana.com/address/9D3guWAvdNWW4wuQJ4jNKvsCx1n7GzgALPUbDaZsebrv?cluster=devnet) | [tx](https://explorer.solana.com/tx/3AjtfXqqPXCSvqeyHjPgYz3bCJbDVC1USAhJFJd2cWbo7Ubd1RKHPk93kjpFFvBo5gNXhNqDNfXNLyxwLBsNFoSc?cluster=devnet) | [buy NO, 15 mUSDC](https://explorer.solana.com/tx/32A34aRc4G1MKUmEHMtBWjCrWXDF1rLi6rJQ2Dcu3BLVZNQ7CHdURrn24tugEJknPqpStHUzsCAWCB1Z2jvo32jH?cluster=devnet) |
 
+- The SOL market settled YES from the Pyth SOL/USD push feed. The price used was $59.386, published at 03:09:42 IST, 17 seconds after close: [settle tx](https://explorer.solana.com/tx/frDHMdF5gqHWE75Ua1XwCZztvmkWapDhm3ZE8qdP3dAgaiJHqJPBFuARPqQPr93Y8A79nXZrLBijck972SeEb9r?cluster=devnet). The deployer then claimed its winning YES tokens and LP residuals in one transaction and got 224.50 mUSDC back: [claim tx](https://explorer.solana.com/tx/5MnrwcL39GWiHzrVMuGSqdpMcXM8ChndMNc8AoKLyEEf2rYoJxj9X8HZKLKgFZ7U8HUP5wzAzoDVYuyyHFtniT8w?cluster=devnet).
+
 - Open the live page, press "Get test funds", buy a side in any open market. When a market closes, press "Settle with Pyth", then "Claim payout".
 - From source: `npm install && anchor build -- --arch v0 && npm test`
 
