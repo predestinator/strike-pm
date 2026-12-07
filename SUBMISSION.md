@@ -48,7 +48,15 @@ Open-source parts used as-is: pm-AMM by PREDICT (MIT), Pyth feeds, Anchor, LiteS
 
 ## Try it
 
-- Devnet program: `5AkioypH1XZz2vCGaVHraCZiTSdcGoL2eedtzJARKC7E`
+- Devnet program: `5AkioypH1XZz2vCGaVHraCZiTSdcGoL2eedtzJARKC7E`, deployed in [this transaction](https://explorer.solana.com/tx/5XS6WowDwaCpyP5rxUThMq6uHpuudn5LuurpDBTUB9joWJJap8mTjdp4y8TMETW6xRsnQaKD57ppBPuhEEaPs3Yp?cluster=devnet) ([program account](https://explorer.solana.com/address/5AkioypH1XZz2vCGaVHraCZiTSdcGoL2eedtzJARKC7E?cluster=devnet)). It is an SBPF v3 build, since devnet no longer accepts v0 to v2.
+- Three markets seeded on devnet, each with a trade through the pm-AMM:
+
+| Market | Address | Created | Trade |
+|---|---|---|---|
+| SOL > $59.20, closes Dec 8 03:09 IST | [`CLwH12DX…DdZd`](https://explorer.solana.com/address/CLwH12DXJjRrRCz8mh6QR65ydDWbubbBWxfUQpQtDdZd?cluster=devnet) | [tx](https://explorer.solana.com/tx/tVCkAxNJ4Z8acemrEGLhkee8UYSoHhVx494XfWbg9jeHxLYLRhbyj9qbrc5zja1ygz4aCRcto6CDpvs1VQJUtAr?cluster=devnet) | [buy YES, 25 mUSDC](https://explorer.solana.com/tx/5rNWcEMAFRa42rA29idLJJyyoanJrQ3WHKrmdqqZicNt6xKFfynBS9ofsur7xe1M2Eb8SBHDfTExtq9wPy9pXHUJ?cluster=devnet) |
+| BTC > $47,700, closes Dec 8 09:03 IST | [`7gtjFUSr…G3X9`](https://explorer.solana.com/address/7gtjFUSrBbGYb8ETHwCFib7ocV5vb5iKWKUpFgpcG3X9?cluster=devnet) | [tx](https://explorer.solana.com/tx/5ahyYwPYNETMTvcFfjsMH4MT4f9ZMm7dscgBeqxg8NcCHfqo4pcPQnTJUUeneD44966eL9CtjWz7rw68En7RZSst?cluster=devnet) | [buy YES, 20 mUSDC](https://explorer.solana.com/tx/39FdcjCLGkkJBYhfCkFGiKJm5bWkUDaZtvZZcM5XeqjTKKz8L2bBktrLNjJNJixAZJ3p3jiU6Ane7o9dNpukQn5?cluster=devnet) |
+| ETH > $1,451, closes Dec 9 03:03 IST | [`9D3guWAv…ebrv`](https://explorer.solana.com/address/9D3guWAvdNWW4wuQJ4jNKvsCx1n7GzgALPUbDaZsebrv?cluster=devnet) | [tx](https://explorer.solana.com/tx/3AjtfXqqPXCSvqeyHjPgYz3bCJbDVC1USAhJFJd2cWbo7Ubd1RKHPk93kjpFFvBo5gNXhNqDNfXNLyxwLBsNFoSc?cluster=devnet) | [buy NO, 15 mUSDC](https://explorer.solana.com/tx/32A34aRc4G1MKUmEHMtBWjCrWXDF1rLi6rJQ2Dcu3BLVZNQ7CHdURrn24tugEJknPqpStHUzsCAWCB1Z2jvo32jH?cluster=devnet) |
+
 - Open the live page, press "Get test funds", buy a side in any open market. When a market closes, press "Settle with Pyth", then "Claim payout".
 - From source: `npm install && anchor build -- --arch v0 && npm test`
 
